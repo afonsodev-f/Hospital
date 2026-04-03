@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedCenter Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'] },
+          colors: {
+            primary: { 600: '#1d4ed8', 700: '#1e40af', 800: '#1e3a8a' },
+            accent: { 500: '#2563eb', 600: '#1d4ed8' }
+          },
+          boxShadow: {
+            smooth: '0 10px 25px rgba(0,0,0,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header id="site-header" class="fixed inset-x-0 top-0 z-40 transition shadow-none">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-700 text-white">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12 2c-4.5 2.5-8 2.5-8 2.5V12c0 5.25 3.4 8.74 8 9.95 4.6-1.21 8-4.7 8-9.95V4.5S16.5 4.5 12 2zm0 4.2c2.2 1.2 4.2 1.2 4.2 1.2v4.6c0 3.1-1.9 5.3-4.2 6.1-2.3-.8-4.2-3-4.2-6.1V7.4S9.8 7.4 12 6.2z"/></svg>
+          </span>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900">MEDCENTER</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-6">
+          <a href="#especialidades" class="text-sm font-medium text-slate-700 hover:text-primary-700">Especialidades</a>
+          <a href="#corpo-clinico" class="text-sm font-medium text-slate-700 hover:text-primary-700">Corpo Clínico</a>
+          <a href="#exames" class="text-sm font-medium text-slate-700 hover:text-primary-700">Exames</a>
+          <a href="#convenios" class="text-sm font-medium text-slate-700 hover:text-primary-700">Convênios</a>
+          <a href="#contato" class="text-sm font-medium text-slate-700 hover:text-primary-700">Contato</a>
+        </nav>
+        <div class="hidden lg:flex">
+          <a href="#agendamento" class="rounded-full bg-gradient-to-r from-indigo-700 to-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-smooth hover:from-indigo-800 hover:to-blue-700 active:scale-[.98]">Agendar Consulta</a>
+        </div>
+        <button id="menu-toggle" class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/70 shadow ring-1 ring-slate-200 backdrop-blur">
+          <span class="sr-only">Abrir menu</span>
+          <svg class="h-6 w-6 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-100 bg-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-2">
+        <a href="#especialidades" class="block rounded px-3 py-2 text-slate-700 hover:bg-slate-100">Especialidades</a>
+        <a href="#corpo-clinico" class="block rounded px-3 py-2 text-slate-700 hover:bg-slate-100">Corpo Clínico</a>
+        <a href="#exames" class="block rounded px-3 py-2 text-slate-700 hover:bg-slate-100">Exames</a>
+        <a href="#convenios" class="block rounded px-3 py-2 text-slate-700 hover:bg-slate-100">Convênios</a>
+        <a href="#contato" class="block rounded px-3 py-2 text-slate-700 hover:bg-slate-100">Contato</a>
+        <a href="#agendamento" class="mt-2 block rounded-lg bg-gradient-to-r from-indigo-700 to-blue-600 px-4 py-2 text-center font-semibold text-white">Agendar Consulta</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20">
+    <section class="relative">
+      <div class="absolute inset-0 -z-10">
+        <img src="9.jpg" alt="Médico" class="absolute inset-0 h-full w-full object-cover object-right">
+        <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent"></div>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="py-16 lg:py-28">
+          <div class="max-w-2xl">
+            <h1 data-reveal class="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              Cuidando da sua saúde com <span class="text-blue-700">excelência</span> e tecnologia
+            </h1>
+            <p data-reveal class="mt-4 text-lg text-slate-600">Referência em atendimento humanizado, diagnósticos precisos e tratamentos de alta complexidade.</p>
+            <div class="mt-8">
+              <div data-reveal class="flex items-stretch gap-2 rounded-2xl bg-white p-2 shadow-smooth ring-1 ring-slate-200 sm:gap-3 sm:p-3">
+                <div class="flex items-center pl-3 text-slate-400">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 21l-4.35-4.35m1.23-5.38a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg>
+                </div>
+                <input id="search-input" type="text" placeholder="Médico ou especialidade" class="w-full rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/60">
+                <button id="search-btn" class="rounded-xl bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-smooth hover:bg-blue-800">Buscar</button>
+              </div>
+              <div id="search-suggest" class="mt-2 hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 lg:block">
+        <div class="flex h-28 w-28 items-center justify-center rounded-full bg-white/90 shadow-smooth ring-1 ring-slate-200 backdrop-blur">
+          <svg viewBox="0 0 64 64" class="h-16 w-16" fill="none" stroke="none">
+            <circle cx="32" cy="32" r="30" fill="#ffffff00"></circle>
+            <path d="M36 18c6 3 10 9 8 16-6-2-10-8-8-16z" fill="#34d399"/>
+            <path d="M18 40c6 4 22 4 28-2" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section aria-label="servicos" class="pb-8 mt-20 mb-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-8">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal class="rounded-2xl bg-slate-100 p-6 ring-1 ring-slate-200 shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-100 text-slate-900">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v5h5v2h-5v5h-2v-5H6V8h5V3z"/></svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">Pronto Atendimento</h3>
+            <p class="mt-1 text-sm text-slate-600">Atendimento de urgência e emergência 24 horas por dia.</p>
+          </div>
+          <div data-reveal class="rounded-2xl bg-slate-100 p-6 ring-1 ring-slate-200 shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-100 text-slate-900">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10l1 3h3v2h-2l-2 10H7L5 7H3V5h3l1-3zm3 6h4v2h-4V8z"/></svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">Exames Laboratoriais</h3>
+            <p class="mt-1 text-sm text-slate-600">Tecnologia de ponta para resultados rápidos e precisos.</p>
+          </div>
+          <div data-reveal class="rounded-2xl bg-slate-100 p-6 ring-1 ring-slate-200 shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-100 text-slate-900">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-4l-3 3v-3H7a3 3 0 0 1-3-3V5z"/></svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">Telemedicina</h3>
+            <p class="mt-1 text-sm text-slate-600">Consultas online com especialistas sem sair de casa.</p>
+          </div>
+          <div data-reveal class="rounded-2xl bg-slate-100 p-6 ring-1 ring-slate-200 shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-100 text-slate-900">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">Nossas Unidades</h3>
+            <p class="mt-1 text-sm text-slate-600">Encontre a unidade MedCenter mais próxima de você.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-red-600 text-white ">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center justify-between gap-3 py-4 sm:flex-row">
+          <div class="flex items-center gap-2 font-semibold">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-white/20">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zm1-13h-2v6h2V8zm0 8h-2v2h2v-2z"/></svg>
+            </span>
+            EMERGÊNCIA 24H
+          </div>
+          <a id="emergencia-phone" href="tel:08001234567" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 font-semibold text-red-600 shadow-smooth hover:bg-red-50">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-1.21 1.2z"/></svg>
+            0800 123 4567
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="especialidades" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Nossas Especialidades</h2>
+          <p class="mt-2 text-slate-600">Contamos com mais de 40 especialidades médicas e uma equipe altamente qualificada.</p>
+        </div>
+        <div id="especialidades-grid" class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        </div>
+      </div>
+    </section>
+
+    <section id="corpo-clinico" class="border-t border-slate-200 bg-slate-50 py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-start gap-8 lg:grid-cols-2">
+          <div class="max-w-3xl">
+            <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Corpo Clínico</h2>
+            <p class="mt-2 text-slate-600">Nossa equipe é composta por profissionais altamente qualificados, formados nas melhores instituições e dedicados ao atendimento humanizado.</p>
+          </div>
+      
+        </div>
+        <div id="cc-filters" class="mt-6 flex flex-wrap gap-2"></div>
+        <div id="medicos-grid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+    <section id="exames" class="border-t border-slate-200 bg-white py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Exames e Diagnósticos</h2>
+          <p class="mt-2 text-slate-600">Tecnologia de ponta e precisão absoluta para resultados rápidos e confiáveis.</p>
+        </div>
+        <div id="ex-filters" class="mt-6 flex flex-wrap gap-2"></div>
+        <div id="exams-grid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2"></div>
+        <div class="mt-10 rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200">
+          <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <h3 class="text-lg font-semibold text-slate-900">Dúvidas sobre outros exames?</h3>
+              <p class="mt-1 text-sm text-slate-600">Se não encontrou o seu exame, consulte nossa central para orientações.</p>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Central de Atendimento</a>
+              <a href="#" class="inline-flex items-center rounded-lg border border-blue-600 bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">Manual do Paciente</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="convenios" class="border-t border-slate-200 bg-slate-50 py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Convênios Aceitos</h2>
+          <p class="mt-2 text-slate-600">Trabalhamos com os principais planos de saúde e seguradoras do mercado para garantir o seu acesso ao melhor atendimento.</p>
+        </div>
+        <div class="mt-6">
+          <div class="flex items-center gap-2 rounded-2xl bg-white p-2 shadow-smooth ring-1 ring-slate-200 sm:gap-3 sm:p-3">
+            <div class="flex items-center pl-3 text-slate-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 21l-4.35-4.35m1.23-5.38a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg>
+            </div>
+            <input id="convenios-search" type="text" placeholder="Digite o nome do seu plano ou seguradora..." class="w-full rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/60">
+          </div>
+        </div>
+        <div id="convenios-grid" class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"></div>
+        <div class="mt-8 flex justify-center">
+          <button id="convenios-toggle" class="rounded-lg bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow-smooth hover:bg-blue-800">Ver lista completa de convênios</button>
+        </div>
+        <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+          <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="max-w-2xl">
+              <h3 class="text-lg font-semibold text-slate-900">Não encontrou seu convênio?</h3>
+              <p class="mt-1 text-sm text-slate-600">Alguns planos específicos podem ter variações de rede. Fale com nossa central para confirmar a cobertura do seu plano.</p>
+            </div>
+            <a href="#" class="inline-flex items-center rounded-lg border border-blue-700 bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">Falar com Atendimento</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato" class="border-t border-slate-200 bg-slate-900 text-slate-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary-700 text-white">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12 2c-4.5 2.5-8 2.5-8 2.5V12c0 5.25 3.4 8.74 8 9.95 4.6-1.21 8-4.7 8-9.95V4.5S16.5 4.5 12 2zm0 4.2c2.2 1.2 4.2 1.2 4.2 1.2v4.6c0 3.1-1.9 5.3-4.2 6.1-2.3-.8-4.2-3-4.2-6.1V7.4S9.8 7.4 12 6.2z"/></svg>
+            </span>
+            <span class="text-lg font-extrabold text-white">MEDCENTER</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-400">Excelência em cuidado humanizado, diagnóstico preciso e tecnologia a serviço da saúde.</p>
+          <div class="mt-4 flex items-center gap-3">
+            <a href="#" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2V9.5c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3h-1.9v7A10 10 0 0 0 22 12z"/></svg></a>
+            <a href="#" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 3A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 16.5 5h-9zM12 7.8A4.2 4.2 0 1 1 7.8 12 4.2 4.2 0 0 1 12 7.8zm6.1-.5a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
+            <a href="#" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.34-1.6.56-2.46.66a4.28 4.28 0 0 0 1.88-2.36 8.58 8.58 0 0 1-2.72 1.04 4.27 4.27 0 0 0-7.3 3.89A12.1 12.1 0 0 1 3.15 4.9a4.25 4.25 0 0 0 1.32 5.7 4.21 4.21 0 0 1-1.93-.53 4.28 4.28 0 0 0 3.43 4.23 4.34 4.34 0 0 1-1.92.07 4.28 4.28 0 0 0 3.99 2.96A8.57 8.57 0 0 1 2 19.54a12.08 12.08 0 0 0 6.54 1.92c7.85 0 12.15-6.5 12.15-12.13 0-.18 0-.36-.01-.54A8.59 8.59 0 0 0 22.46 6z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-semibold text-white">Contato</h3>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>Av. da Saúde, 1009 – Centro</li>
+            <li>São Paulo – SP, 01001-000</li>
+            <li>(11) 4040-0900</li>
+            <li>contato@medcenter.com.br</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-white">Links Rápidos</h3>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li><a href="#especialidades" class="hover:text-white">Especialidades</a></li>
+            <li><a href="#corpo-clinico" class="hover:text-white">Corpo Clínico</a></li>
+            <li><a href="#exames" class="hover:text-white">Exames</a></li>
+            <li><a href="#convenios" class="hover:text-white">Convênios</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="mt-10 border-t border-slate-700 pt-6 text-xs text-slate-400">
+        © 2024 MedCenter Hospital. Todos os direitos reservados. CRM/SP 123548
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" class="fixed bottom-6 right-6 z-50 hidden rounded-full bg-gradient-to-br from-blue-700 to-blue-600 p-3 text-white shadow-smooth ring-1 ring-blue-600/30 hover:bg-blue-800">
+    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l6 6-1.4 1.4L13 7.83V20h-2V7.83L7.4 11.4 6 10l6-6z"/></svg>
+  </button>
+
+  <script>
+    const specialties = [
+      { name: 'Cardiologia', desc: 'Cuidados avançados com o coração e sistema circulatório.' },
+      { name: 'Ortopedia', desc: 'Tratamento especializado para ossos, músculos e articulações.' },
+      { name: 'Pediatria', desc: 'Atendimento humanizado e carinhoso para os pequenos.' },
+      { name: 'Oncologia', desc: 'Tecnologia e acolhimento no tratamento contra o câncer.' },
+      { name: 'Dermatologia', desc: 'Saúde e estética da pele, unhas e cabelos.' },
+      { name: 'Ginecologia', desc: 'Saúde integral da mulher com atenção personalizada.' },
+      { name: 'Neurologia', desc: 'Diagnóstico e tratamento do sistema nervoso.' },
+      { name: 'Oftalmologia', desc: 'Cuidado completo com a sua visão.' }
+    ]
+
+    const doctorsData = [
+      { name: 'Dr. Roberto Silva', title: 'Dr.', specialty: 'Cardiologia', crm: 'CRM 12345-SP', photo: 'https://images.unsplash.com/photo-1550831107-1553da8c8464?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Dra. Ana Beatriz', title: 'Dra.', specialty: 'Dermatologia', crm: 'CRM 67820-SP', photo: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Dr. Carlos Mendes', title: 'Dr.', specialty: 'Ortopedia', crm: 'CRM 17223-SP', photo: 'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Dra. Juliana Costa', title: 'Dra.', specialty: 'Pediatria', crm: 'CRM 44556-SP', photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Dr. Ricardo Oliveira', title: 'Dr.', specialty: 'Ginecologia', crm: 'CRM 77890-SP', photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Dra. Fernanda Lima', title: 'Dra.', specialty: 'Clínica Médica', crm: 'CRM 98001-SP', photo: 'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=800&auto=format&fit=crop' }
+    ]
+    const examCategories = ['Imagem','Laboratoriais','Cardiológicos']
+    const examsData = [
+      { title: 'Raio-X Digital', category: 'Imagem', img: 'https://images.unsplash.com/photo-1581591524425-c7e0978865d5?q=80&w=1200&auto=format&fit=crop', desc: 'Radiografias rápidas e de alta definição para avaliação óssea, pulmonar e abdominal.', prep: 'Retirar objetos metálicos. Roupas confortáveis.' },
+      { title: 'Tomografia Computadorizada', category: 'Imagem', img: 'https://images.unsplash.com/photo-1586773860383-dab5f23b0940?q=80&w=1200&auto=format&fit=crop', desc: 'Imagens em cortes transversais para diagnósticos precisos de órgãos internos.', prep: 'Jejum de 4 a 6 horas. Trazer exames anteriores.' },
+      { title: 'Ressonância Magnética', category: 'Imagem', img: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1200&auto=format&fit=crop', desc: 'Visualização avançada de tecidos moles, cérebro e articulações.', prep: 'Preencher questionário de segurança.' },
+      { title: 'Ultrassonografia', category: 'Imagem', img: 'https://images.unsplash.com/photo-1579684288403-19964706b6b0?q=80&w=1200&auto=format&fit=crop', desc: 'Exame por ondas sonoras para acompanhamento de gestação e órgãos abdominais.', prep: 'Pode exigir jejum e bexiga cheia, conforme o exame.' }
+    ]
+    const insurersData = [
+      { name: 'Amil', bg: 'e8f5e9' },
+      { name: 'Bradesco Saúde', bg: 'e0f2fe' },
+      { name: 'SulAmérica', bg: 'fff7ed' },
+      { name: 'Unimed', bg: 'e6f4ea' },
+      { name: 'Allianz', bg: 'eef2ff' },
+      { name: 'Porto Saúde', bg: 'ecfeff' },
+      { name: 'NotreDame', bg: 'fafaf9' },
+      { name: 'Hapvida', bg: 'fef2f2' },
+      { name: 'São Cristóvão', bg: 'f1f5f9' },
+      { name: 'Prevent Senior', bg: 'f5f3ff' },
+      { name: 'Care Plus', bg: 'f0fdf4' },
+      { name: 'Vivest', bg: 'f5f5f4' }
+    ]
+
+    function renderSpecialties() {
+      const grid = document.getElementById('especialidades-grid')
+      grid.innerHTML = specialties.map(s => `
+        <div data-reveal class="rounded-2xl bg-white p-6 shadow-smooth ring-1 ring-slate-200">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 3.2 6 3.3v6.9l-6 3.3-6-3.3V8.5l6-3.3z"/></svg>
+          </div>
+          <h3 class="mt-4 font-semibold text-slate-900">${s.name}</h3>
+          <p class="mt-1 text-sm text-slate-600">${s.desc}</p>
+        </div>
+      `).join('')
+      observeRevealRoot(grid)
+    }
+
+    function renderCorpoClinico(current = 'Todos') {
+      const grid = document.getElementById('medicos-grid')
+      if (!grid) return
+      const items = current === 'Todos' ? doctorsData : doctorsData.filter(d => d.specialty === current)
+      grid.innerHTML = items.map(d => `
+        <div data-reveal class="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm">
+          <img src="${d.photo}" alt="${d.name}" class="h-48 w-full object-cover bg-slate-100">
+          <div class="p-5">
+            <h3 class="font-semibold text-slate-900">${d.name}</h3>
+            <p class="mt-0.5 text-sm font-medium text-blue-700">${d.specialty}</p>
+            <p class="mt-2 text-xs text-slate-500">${d.crm}</p>
+            <button class="mt-4 w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Ver Perfil</button>
+          </div>
+        </div>
+      `).join('')
+      observeRevealRoot(grid)
+    }
+
+    function renderCCFilters() {
+      const wrap = document.getElementById('cc-filters')
+      if (!wrap) return
+      const specs = Array.from(new Set(doctorsData.map(d => d.specialty)))
+      const all = ['Todos', ...specs]
+      let active = 'Todos'
+      function paint() {
+        wrap.innerHTML = all.map(s => `
+          <button data-s="${s}" class="rounded-full border px-4 py-2 text-sm font-medium ${s===active ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}">${s}</button>
+        `).join('')
+        wrap.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            active = b.dataset.s
+            paint()
+            renderCorpoClinico(active)
+          })
+        })
+      }
+      paint()
+    }
+    function renderExamsFilters() {
+      const wrap = document.getElementById('ex-filters')
+      if (!wrap) return
+      const all = ['Todos os Exames', ...examCategories]
+      let active = 'Todos os Exames'
+      function paint() {
+        wrap.innerHTML = all.map(s => `
+          <button data-s="${s}" class="rounded-full border px-4 py-2 text-sm font-medium ${s===active ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}">${s}</button>
+        `).join('')
+        wrap.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            active = b.dataset.s
+            paint()
+            renderExamsGrid(active)
+          })
+        })
+      }
+      paint()
+    }
+    function renderExamsGrid(current = 'Todos os Exames') {
+      const grid = document.getElementById('exams-grid')
+      if (!grid) return
+      const items = current === 'Todos os Exames' ? examsData : examsData.filter(e => e.category === current)
+      grid.innerHTML = items.map(e => `
+        <div data-reveal class="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm">
+          <img src="${e.img}" alt="${e.title}" class="h-48 w-full object-cover bg-slate-100">
+          <div class="p-5">
+            <h3 class="font-semibold text-slate-900">${e.title}</h3>
+            <p class="mt-1 text-sm text-slate-600">${e.desc}</p>
+            <div class="mt-4 rounded-lg bg-slate-50 p-3 text-sm ring-1 ring-slate-200">
+              <span class="mr-2 rounded-md bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">Preparo</span>
+              <span class="text-slate-700">${e.prep}</span>
+            </div>
+          </div>
+        </div>
+      `).join('')
+      observeRevealRoot(grid)
+    }
+    let conveniosShowAll = false
+    function renderConveniosGrid(filter = '') {
+      const grid = document.getElementById('convenios-grid')
+      if (!grid) return
+      const items = insurersData.filter(i => i.name.toLowerCase().includes(filter.toLowerCase()))
+      const slice = conveniosShowAll ? items : items.slice(0, 12)
+      grid.innerHTML = slice.map(i => {
+        const bg = i.bg.replace('#','')
+        const url = `https://dummyimage.com/160x160/${bg}/0f172a.png&text=${encodeURIComponent(i.name)}`
+        return `
+        <div data-reveal class="rounded-xl bg-white p-4 ring-1 ring-slate-200">
+          <div class="flex aspect-square items-center justify-center rounded-lg bg-slate-50">
+            <img src="${i.logo || url}" alt="${i.name}" class="h-14 w-14 object-contain" />
+          </div>
+        </div>`
+      }).join('')
+      observeRevealRoot(grid)
+    }
+    function initConvenios() {
+      const input = document.getElementById('convenios-search')
+      const toggle = document.getElementById('convenios-toggle')
+      if (!input || !toggle) return
+      const refresh = () => renderConveniosGrid(input.value)
+      input.addEventListener('input', refresh)
+      toggle.addEventListener('click', () => {
+        conveniosShowAll = !conveniosShowAll
+        toggle.textContent = conveniosShowAll ? 'Mostrar menos' : 'Ver lista completa de convênios'
+        refresh()
+      })
+      refresh()
+    }
+
+    function initHeaderShadow() {
+      const header = document.getElementById('site-header')
+      const update = () => {
+        if (window.scrollY > 8) {
+          header.classList.add('bg-white','shadow','ring-1','ring-slate-200')
+        } else {
+          header.classList.remove('bg-white','shadow','ring-1','ring-slate-200')
+        }
+      }
+      update()
+      window.addEventListener('scroll', update, { passive: true })
+    }
+
+    function initMobileMenu() {
+      const btn = document.getElementById('menu-toggle')
+      const menu = document.getElementById('mobile-menu')
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden')
+      })
+      document.querySelectorAll('#mobile-menu a').forEach(a => {
+        a.addEventListener('click', () => menu.classList.add('hidden'))
+      })
+    }
+
+    const doctors = Array.from(new Set([
+      ...specialties.map(s => s.name),
+      ...doctorsData.map(d => d.name),
+      ...examsData.map(e => e.title),
+      ...examCategories,
+      ...insurersData.map(i => i.name)
+    ]))
+
+    function initSearch() {
+      const input = document.getElementById('search-input')
+      const btn = document.getElementById('search-btn')
+      const suggest = document.getElementById('search-suggest')
+
+      function render(items) {
+        if (!items.length) {
+          suggest.classList.add('hidden')
+          suggest.innerHTML = ''
+          return
+        }
+        suggest.innerHTML = items.slice(0,8).map(t => `
+          <button class="flex w-full items-center justify-between px-4 py-2 text-left text-sm hover:bg-slate-50">
+            <span>${t}</span>
+            <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        `).join('')
+        suggest.classList.remove('hidden')
+        suggest.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            input.value = b.querySelector('span').textContent
+            suggest.classList.add('hidden')
+          })
+        })
+      }
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase()
+        if (!q) { render([]); return }
+        const items = doctors.filter(d => d.toLowerCase().includes(q))
+        render(items)
+      })
+
+      btn.addEventListener('click', () => {
+        const q = input.value.trim()
+        if (!q) return
+        const lower = q.toLowerCase()
+        const isExam = examsData.some(e => e.title.toLowerCase().includes(lower)) || examCategories.some(c => c.toLowerCase().includes(lower))
+        const isConvenio = insurersData.some(i => i.name.toLowerCase().includes(lower))
+        const anchor = document.getElementById(isExam ? 'exames' : isConvenio ? 'convenios' : 'corpo-clinico')
+        anchor.scrollIntoView({ behavior: 'smooth' })
+      })
+
+      document.addEventListener('click', (e) => {
+        if (!suggest.contains(e.target) && e.target !== input) {
+          suggest.classList.add('hidden')
+        }
+      })
+    }
+
+    function initPhoneCTA() {
+      const tel = document.getElementById('emergencia-phone')
+      tel.addEventListener('click', () => {})
+    }
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top')
+      const update = () => {
+        if (window.scrollY > 300) btn.classList.remove('hidden')
+        else btn.classList.add('hidden')
+      }
+      update()
+      window.addEventListener('scroll', update, { passive: true })
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
+    }
+    function initAnimatedBackground() {
+      const cvs = document.createElement('canvas')
+      cvs.id = 'bg-canvas'
+      cvs.style.position = 'fixed'
+      cvs.style.inset = '0'
+      cvs.style.pointerEvents = 'none'
+      cvs.style.zIndex = '0'
+      cvs.style.opacity = '0.28'
+      document.body.insertBefore(cvs, document.body.firstChild)
+      const ctx = cvs.getContext('2d')
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      let items = []
+      function makeItems() {
+        const area = w * h
+        const count = Math.max(24, Math.min(90, Math.floor(area / 60000)))
+        const palette = ['#1e40af', '#2563eb', '#0ea5e9', '#10b981']
+        items = Array.from({ length: count }, () => {
+          const size = 8 + Math.random() * 10
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (-0.15 + Math.random() * 0.3),
+            vy: (-0.08 + Math.random() * 0.16),
+            size,
+            rot: Math.random() * Math.PI * 2,
+            vr: (-0.002 + Math.random() * 0.004),
+            alpha: 0.5 + Math.random() * 0.5,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            type: Math.random() < 0.75 ? 'cross' : 'pill'
+          }
+        })
+      }
+      function resize() {
+        w = window.innerWidth
+        h = window.innerHeight
+        cvs.width = Math.floor(w * dpr)
+        cvs.height = Math.floor(h * dpr)
+        cvs.style.width = w + 'px'
+        cvs.style.height = h + 'px'
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        makeItems()
+      }
+      let rafId
+      function drawCross(x, y, s, rot, color, alpha) {
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(rot)
+        ctx.globalAlpha = alpha
+        ctx.fillStyle = color
+        const t = Math.max(1, Math.floor(s * 0.22))
+        const l = s
+        ctx.fillRect(-t / 2, -l / 2, t, l)
+        ctx.fillRect(-l / 2, -t / 2, l, t)
+        ctx.restore()
+      }
+      function drawPill(x, y, s, rot, color, alpha) {
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(rot)
+        ctx.globalAlpha = alpha
+        ctx.fillStyle = color
+        const r = s * 0.35
+        ctx.beginPath()
+        ctx.arc(-r * 0.6, 0, r, Math.PI / 2, -Math.PI / 2)
+        ctx.lineTo(r * 0.6, -r)
+        ctx.arc(r * 0.6, 0, r, -Math.PI / 2, Math.PI / 2)
+        ctx.closePath()
+        ctx.fill()
+        ctx.restore()
+      }
+      function tick() {
+        ctx.clearRect(0, 0, w, h)
+        const gradient = ctx.createLinearGradient(0, 0, w, h)
+        gradient.addColorStop(0, 'rgba(241,245,249,0.25)')
+        gradient.addColorStop(1, 'rgba(255,255,255,0.15)')
+        ctx.fillStyle = gradient
+        ctx.fillRect(0, 0, w, h)
+        for (const it of items) {
+          it.x += it.vx
+          it.y += it.vy
+          it.rot += it.vr
+          if (it.x < -20) it.x = w + 20
+          if (it.x > w + 20) it.x = -20
+          if (it.y < -20) it.y = h + 20
+          if (it.y > h + 20) it.y = -20
+          if (it.type === 'cross') drawCross(it.x, it.y, it.size, it.rot, it.color, it.alpha)
+          else drawPill(it.x, it.y, it.size * 1.2, it.rot, it.color, it.alpha * 0.9)
+        }
+        rafId = requestAnimationFrame(tick)
+      }
+      const onResize = () => {
+        cancelAnimationFrame(rafId)
+        resize()
+        rafId = requestAnimationFrame(tick)
+      }
+      resize()
+      rafId = requestAnimationFrame(tick)
+      window.addEventListener('resize', onResize)
+    }
+
+    let revealObserver
+    function observeRevealRoot(root) {
+      if (!root || !root.querySelectorAll) return
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const el = e.target
+              el.style.transition = 'opacity .7s ease-out, transform .7s ease-out'
+              el.classList.remove('opacity-0','translate-y-4')
+              el.classList.add('opacity-100','translate-y-0')
+              revealObserver.unobserve(el)
+            }
+          })
+        }, { threshold: 0.12 })
+      }
+      root.querySelectorAll('[data-reveal]').forEach((el) => {
+        if (!el.dataset.rObserved) {
+          el.dataset.rObserved = '1'
+          el.classList.add('opacity-0','translate-y-4','transform-gpu')
+          revealObserver.observe(el)
+        }
+      })
+    }
+
+    renderSpecialties()
+    initHeaderShadow()
+    initMobileMenu()
+    initSearch()
+    initPhoneCTA()
+    renderCCFilters()
+    renderCorpoClinico()
+    renderExamsFilters()
+    renderExamsGrid()
+    initConvenios()
+    initBackToTop()
+    initAnimatedBackground()
+    observeRevealRoot(document)
+  </script>
+</body>
+</html>
+

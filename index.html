@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medgeste | Landing Médicos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="hospital-sign_3.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="hospital-sign_3.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="hospital-sign_3.png">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-24 -left-24 h-[340px] w-[340px] rounded-full bg-teal-400/25 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-28 h-[460px] w-[460px] rounded-full bg-cyan-400/20 blur-3xl"></div>
+    <div
+      class="absolute -bottom-24 left-1/2 h-[320px] w-[640px] -translate-x-1/2 rounded-[120px] bg-gradient-to-r from-teal-200/20 via-cyan-200/20 to-transparent blur-2xl">
+    </div>
+    <svg class="absolute inset-0 h-full w-full opacity-[0.08]" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M 64 0 L 0 0 0 64" fill="none" stroke="currentColor" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+    </svg>
+  </div>
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="flex items-center justify-between py-5">
+        <a href="#inicio" class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-md  text-white text-xl">
+            <img src="hospital-sign_3.png" alt="">
+          </span>
+          <span class="font-semibold tracking-wide">Medgeste</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#inicio" class="hover:text-teal-600">Início</a>
+          <a href="#recursos" class="hover:text-teal-600">Recursos</a>
+          <a href="#como-funciona" class="hover:text-teal-600">Como funciona</a>
+          <a href="#beneficios" class="hover:text-teal-600">Benefícios</a>
+          <a href="#planos" class="hover:text-teal-600">Planos</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="#contato"
+            class="hidden md:inline-flex rounded-md border border-teal-600 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50">Entrar</a>
+          <a href="#planos"
+            class="hidden md:inline-flex rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">Criar
+            conta</a>
+          <button id="menuBtn"
+            class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md bg-white shadow relative">
+            <span
+              class="hamb-line absolute block h-0.5 w-6 bg-gray-800 transition-transform duration-300 -translate-y-2"></span>
+            <span class="hamb-line absolute block h-0.5 w-6 bg-gray-800 transition-opacity duration-300"></span>
+            <span
+              class="hamb-line absolute block h-0.5 w-6 bg-gray-800 transition-transform duration-300 translate-y-2"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu"
+      class="md:hidden hidden border-t bg-white transition-all duration-300 max-h-0 opacity-0 overflow-hidden">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8 py-4 grid gap-3">
+        <a href="#inicio" class="py-2">Início</a>
+        <a href="#recursos" class="py-2">Recursos</a>
+        <a href="#como-funciona" class="py-2">Como funciona</a>
+        <a href="#beneficios" class="py-2">Benefícios</a>
+        <a href="#planos" class="py-2">Planos</a>
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <a href="#contato"
+            class="inline-flex items-center justify-center rounded-md border border-teal-600 px-4 py-2 text-sm font-semibold text-teal-700">Entrar</a>
+          <a href="#planos"
+            class="inline-flex items-center justify-center rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white">Criar
+            conta</a>
+        </div>
+        <a href="#contato" class="py-2 font-semibold text-gray-900">Fale conosco</a>
+      </div>
+    </div>
+  </header>
+  <main id="inicio" class="pt-20 lg:pt-24">
+    <section class="py-8 lg:py-12 rounded-md overflow-hidden" style="border-radius: 20px;">
+      <div class="mx-auto max-w-7xl px-6 lg:px-12  ">
+        <div class="relative  overflow-visible shadow-3xl " style="border-radius: 20px;">
+          <div id="heroSlides" class="absolute inset-0" style="border-radius: 20px;">
+            <img
+              class="hero-slide absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-1000"
+              src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1600&fit=crop" alt="Hospital A"
+              style="border-radius: 20px;">
+            <img
+              class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000"
+              src="5.jpg" alt="Hospital B" style="border-radius: 20px;">
+            <img
+              class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000"
+              src="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?q=80&w=1600&fit=crop" alt="Hospital C"
+              style="border-radius: 20px;">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-br from-teal-700/85 via-teal-600/75 to-cyan-600/70"
+            style="border-radius: 20px;"></div>
+          <div class="relative grid items-stretch gap-6 lg:grid-cols-2 rounded-2xl" style="border-radius: 20px;">
+            <div class="p-8 sm:p-10 lg:p-14 text-white" data-animate="fade-up">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Médico sem plantão, nunca mais.
+              </h1>
+              <p class="mt-4 text-white/90 max-w-xl">A primeira ferramenta de Angola que une médicos plantonistas com
+                hospitais, clínicas e consultórios em poucos cliques.</p>
+              <div class="mt-8">
+                <a href="#planos"
+                  class="inline-flex items-center rounded-md bg-white px-6 py-3 text-sm font-semibold text-teal-700 hover:bg-gray-100">Conheça
+                  os planos de assinatura</a>
+              </div>
+            </div>
+            <div class="relative z-10 flex items-end justify-end p-2 md:p-4 -mr-6 md:-mr-12 -mb-6 md:-mb-10">
+              <img id="heroDoctor" alt="Médico com laptop" src="1.png"
+                onerror="this.src='https://images.unsplash.com/photo-1599058917765-a7805f2a7b4c?q=80&w=1200&fit=crop';this.classList.remove('object-contain','w-auto');this.classList.add('object-cover','w-full');"
+                class="max-h-[420px] md:max-h-[520px] w-auto object-contain object-right drop-shadow-2xl scale-110 md:scale-125 will-change-transform"
+                data-animate="fade-up">
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="sobre-video" class="py-16">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid items-center gap-8 lg:grid-cols-2 rounded-3xl bg-white/70 backdrop-blur-sm p-6 md:p-10 shadow"
+          data-animate="fade-up">
+          <div class="space-y-3">
+            <h3 class="text-2xl font-bold text-gray-900">Conheça o sistema</h3>
+            <p class="text-gray-600">Veja em poucos minutos como economizar tempo com contratos automáticos, repasse
+              garantido e filtros por especialidade.</p>
+            <ul class="text-sm text-gray-700 space-y-2">
+              <li class="flex items-center gap-2"><span
+                  class="inline-flex h-2 w-2 rounded-full bg-teal-600"></span>Fluxo simples do cadastro ao plantão</li>
+              <li class="flex items-center gap-2"><span
+                  class="inline-flex h-2 w-2 rounded-full bg-teal-600"></span>Gestão e relatórios em tempo real</li>
+              <li class="flex items-center gap-2"><span
+                  class="inline-flex h-2 w-2 rounded-full bg-teal-600"></span>Suporte dedicado</li>
+            </ul>
+          </div>
+          <div class="relative rounded-2xl overflow-hidden ring-1 ring-black/5" data-animate="fade-up">
+            <iframe class="w-full aspect-video"
+              src="Mamu - Hospital do Amor  Publicidade - Everest Filmes - Everest Filmes (1080p, h264).mp4"
+              title="Apresentação Medgeste"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos" class="py-16">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-2 items-center">
+          <div class="relative">
+
+
+            <div class=" overflow-hidden  max-w-md">
+              <img alt="App médico" class="w-full object-cover" src="2.png">
+            </div>
+          </div>
+          <div data-animate="fade-up">
+            <h2 class="text-3xl font-bold text-gray-900"><span class="text-teal-700">Médico</span>, deixe a dor de
+              cabeça com a gente!</h2>
+            <p class="mt-2 text-gray-600">Se preocupe apenas em cumprir seus plantões.</p>
+            <ul id="featureList" class="mt-6 grid gap-4"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="beneficios" class="py-16 bg-white">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div data-animate="fade-up">
+            <h3 class="text-2xl font-bold">Estamos em todas as províncias de Angola</h3>
+            <p class="mt-2 text-gray-600">Você se preocupa em cumprir seus plantões. O resto é com a gente.</p>
+            <div class="mt-6 space-y-4">
+              <div class="flex items-start gap-4 rounded-xl bg-white border border-gray-100 shadow-sm p-4">
+                <div
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-white text-sm font-bold">
+                  1º</div>
+                <div>
+                  <div class="font-semibold text-gray-900">Primeira plataforma especializada</div>
+                  <p class="text-sm text-gray-600">Conexão entre médicos plantonistas e unidades de saúde em Angola.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 rounded-xl bg-white border border-gray-100 shadow-sm p-4">
+                <div
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-white text-sm font-bold">
+                  2º</div>
+                <div>
+                  <div class="font-semibold text-gray-900">Especialidade e região</div>
+                  <p class="text-sm text-gray-600">Encontre oportunidades nas províncias com maior demanda.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 rounded-xl bg-white border border-gray-100 shadow-sm p-4">
+                <div
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-white text-sm font-bold">
+                  3º</div>
+                <div>
+                  <div class="font-semibold text-gray-900">Suporte premium e personalizado</div>
+                  <p class="text-sm text-gray-600">Atendimento dedicado para nossos membros.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="rounded-3xl  p-4 aspect-[4/3] overflow-hidden shadow-inner">
+              <img id="angolaMap" alt="Mapa de Angola" src="7-removebg-preview.png"
+                class="mx-auto h-full w-full object-contain">
+              <span class="absolute w-3 h-3 bg-cyan-300 rounded-full shadow ring-2 ring-white"
+                style="top:48%; left:44%"></span>
+              <span class="absolute w-2.5 h-2.5 bg-cyan-300 rounded-full shadow ring-2 ring-white"
+                style="top:38%; left:47%"></span>
+              <span class="absolute w-2.5 h-2.5 bg-cyan-300 rounded-full shadow ring-2 ring-white"
+                style="top:55%; left:50%"></span>
+              <span class="absolute w-2.5 h-2.5 bg-cyan-300 rounded-full shadow ring-2 ring-white"
+                style="top:42%; left:52%"></span>
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="como-funciona" class="py-16">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="rounded-3xl  text-white p-10">
+          <h3 class="text-2xl font-bold text-center">Tenha sua agenda cheia com poucos cliques</h3>
+          <div id="stepsList" class="mt-10 grid gap-6 md:grid-cols-3"></div>
+        </div>
+      </div>
+    </section>
+    <section id="planos" class="py-16 bg-white">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <h3 class="text-2xl font-bold text-center">Planos</h3>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border p-6 shadow-sm" data-animate="fade-up">
+            <div class="text-sm font-semibold text-teal-700">Essencial</div>
+            <div class="mt-2 text-3xl font-extrabold">R$ 0</div>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Acesso a oportunidades</li>
+              <li>Suporte básico</li>
+            </ul>
+            <a href="#contato"
+              class="mt-6 inline-flex w-full items-center justify-center rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">Começar</a>
+          </div>
+          <div class="rounded-2xl border p-6 shadow-sm ring-2 ring-teal-600" data-animate="fade-up">
+            <div class="text-sm font-semibold text-teal-700">Profissional</div>
+            <div class="mt-2 text-3xl font-extrabold">R$ 49/mês</div>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Contratos automáticos</li>
+              <li>Repasse garantido</li>
+              <li>Venda de agenda</li>
+            </ul>
+            <a href="#contato"
+              class="mt-6 inline-flex w-full items-center justify-center rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">Assinar</a>
+          </div>
+          <div class="rounded-2xl border p-6 shadow-sm" data-animate="fade-up">
+            <div class="text-sm font-semibold text-teal-700">Clínicas</div>
+            <div class="mt-2 text-3xl font-extrabold">Sob consulta</div>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Gestão de equipes</li>
+              <li>Suporte prioritário</li>
+            </ul>
+            <a href="#contato"
+              class="mt-6 inline-flex w-full items-center justify-center rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">Fale
+              conosco</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contato" class="border-t bg-gray-50">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-md  text-white">
+          <img src="hospital-sign_3.png" alt="">
+        </span>
+        <span class="font-semibold">Medgeste</span>
+      </div>
+      <div class="text-sm text-gray-600">© <span id="year"></span> Todos os direitos reservados.</div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById("menuBtn"); const mobileMenu = document.getElementById("mobileMenu"); menuBtn.addEventListener("click", () => { mobileMenu.classList.toggle("hidden") }); const navbar = document.getElementById("navbar"); const navTransparentClasses = ["bg-transparent"]; const navSolidClasses = ["bg-white", "shadow"]; function onScroll() { if (window.scrollY > 10) { navbar.classList.add(...navSolidClasses); navbar.classList.remove(...navTransparentClasses) } else { navbar.classList.remove(...navSolidClasses); navbar.classList.add(...navTransparentClasses) } } onScroll(); window.addEventListener("scroll", onScroll); function icon(name) { if (name === "doc") { return '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M4 3a2 2 0 012-2h5.586A2 2 0 0113 1.586L16.414 5A2 2 0 0117 6.414V17a2 2 0 01-2 2H6a2 2 0 01-2-2V3z"/></svg>' } if (name === "check") { return '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0L3.293 9.957a1 1 0 111.414-1.414l3.043 3.043 6.543-6.543a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>' } if (name === "money") { return '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M2 7a2 2 0 012-2h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm4 0a3 3 0 106 0H6zm8 4a2 2 0 110 4 2 2 0 010-4z"/></svg>' } if (name === "demand") { return '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M13 7a3 3 0 11-6 0 3 3 0 016 0z"/><path fill-rule="evenodd" d="M2 15a6 6 0 1112 0v1H2v-1z" clip-rule="evenodd"/></svg>' } if (name === "link") { return '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.828 10.172a4 4 0 010 5.656l-2.828 2.829a4 4 0 11-5.657-5.657l1.414-1.414 1.414 1.414-1.414 1.414a2 2 0 102.828 2.829l2.829-2.829a2 2 0 10-2.829-2.828l-.707.707-1.414-1.414.707-.707a4 4 0 015.657 0z"/><path d="M10.172 13.828a4 4 0 010-5.656l2.828-2.829a4 4 0 115.657 5.657l-1.414 1.414-1.414-1.414 1.414-1.414a2 2 0 10-2.828-2.829l-2.829 2.829a2 2 0 102.829 2.828l.707-.707 1.414 1.414-.707.707a4 4 0 01-5.657 0z"/></svg>' } if (name === "filter") { return '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>' } return '' } const features = [{ icon: "demand", title: "Demanda gigantesca para os médicos", desc: "Expandimos suprimentos para plantões, aumentando suas oportunidades." }, { icon: "link", title: "Fácil conexão entre o contratante e contratado", desc: "Converse e feche plantões com poucos cliques." }, { icon: "money", title: "Organização Financeira e Gestão", desc: "Repasse automático e relatórios claros para o seu controle." }, { icon: "filter", title: "Filtre por especialidade e região", desc: "Encontre plantões próximos e aderentes ao seu perfil." }]; const featureList = document.getElementById("featureList"); featureList.innerHTML = ""; features.forEach(f => { const li = document.createElement("li"); li.className = "flex items-start gap-4 rounded-xl bg-white border border-gray-100 shadow-sm p-4"; li.innerHTML = `<span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600 text-white">${icon(f.icon)}</span><span><div class="font-semibold text-gray-900">${f.title}</div><p class="text-sm text-gray-600">${f.desc}</p></span>`; featureList.appendChild(li) }); const steps = [{ num: "1", title: "Cadastre na plataforma", desc: "Complete seu perfil profissional" }, { num: "2", title: "Busque por especialidade e região", desc: "Filtre oportunidades em tempo real" }, { num: "3", title: "Feche sua agenda", desc: "Contrato e repasse com poucos cliques" }]; const stepsList = document.getElementById("stepsList"); steps.forEach(s => { const div = document.createElement("div"); div.className = "rounded-2xl bg-white/10 p-6 ring-1 ring-white/20"; div.innerHTML = `<div class="flex items-center gap-4"><div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-lg font-bold">${s.num}</div><div class="font-semibold">${s.title}</div></div><p class="mt-3 text-white/90 text-sm">${s.desc}</p>`; stepsList.appendChild(div) }); function animateCounter(el, target, duration) { if (!el) return; let start = 0; const startTime = performance.now(); function tick(now) { const p = Math.min((now - startTime) / duration, 1); const v = Math.floor(p * target); el.textContent = v; if (p < 1) requestAnimationFrame(tick) } requestAnimationFrame(tick) } const beneficiosEl = document.getElementById("beneficios"); if (beneficiosEl) { const io = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { const e1 = document.getElementById("counterEstados"); const e2 = document.getElementById("counterMedicos"); if (e1) animateCounter(e1, 27, 1200); if (e2) animateCounter(e2, 5000, 1500); io.disconnect() } }) }, { threshold: 0.4 }); io.observe(beneficiosEl) } document.getElementById("year").textContent = new Date().getFullYear(); document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener("click", e => { const id = a.getAttribute("href"); if (id.length > 1) { e.preventDefault(); document.querySelector(id).scrollIntoView({ behavior: "smooth" }) } }) });
+  </script>
+  <script>
+    const revealTargets = [...document.querySelectorAll("[data-animate]"), ...document.querySelectorAll("#featureList > li")];
+    revealTargets.forEach(el => { el.classList.add("opacity-0", "translate-y-6", "transition-all", "duration-700") });
+    const revealObserver = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.remove("opacity-0", "translate-y-6"); entry.target.classList.add("opacity-100", "translate-y-0"); revealObserver.unobserve(entry.target) } }) }, { threshold: 0.18, rootMargin: "0px 0px -10% 0px" });
+    revealTargets.forEach(el => revealObserver.observe(el));
+    const heroImg = document.getElementById("heroDoctor"); const heroSection = document.querySelector("main section");
+    if (heroImg && heroSection) { heroSection.addEventListener("mousemove", e => { const r = heroSection.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; const y = (e.clientY - r.top) / r.height - 0.5; heroImg.style.transform = `translate(${x * 8}px,${y * 6}px) scale(1.1)` }); heroSection.addEventListener("mouseleave", () => { heroImg.style.transform = "translate(0,0) scale(1.1)" }) }
+    const playBtn = document.getElementById("playVideo"); const videoModal = document.getElementById("videoModal"); const videoOverlay = document.getElementById("videoOverlay"); const videoPanel = document.getElementById("videoPanel"); const videoFrame = document.getElementById("videoFrame"); const closeVideo = document.getElementById("closeVideo"); function openVideo() { if (!videoModal) return; videoModal.classList.remove("hidden"); requestAnimationFrame(() => { videoOverlay.classList.remove("opacity-0"); videoOverlay.classList.add("opacity-100"); videoPanel.classList.remove("opacity-0", "scale-95"); videoPanel.classList.add("opacity-100", "scale-100") }); videoFrame.src = "https://www.youtube.com/embed/TnOeZ9QMJpA?autoplay=1&rel=0" } function hideVideo() { if (!videoModal) return; videoOverlay.classList.add("opacity-0"); videoPanel.classList.add("opacity-0", "scale-95"); setTimeout(() => { videoModal.classList.add("hidden"); videoFrame.src = "" }, 300) } playBtn && playBtn.addEventListener("click", openVideo); videoOverlay && videoOverlay.addEventListener("click", hideVideo); closeVideo && closeVideo.addEventListener("click", hideVideo);
+    const heroSlides = document.querySelectorAll("#heroSlides .hero-slide"); let heroIdx = 0; if (heroSlides.length) { heroSlides.forEach((s, i) => s.style.opacity = i === 0 ? "1" : "0"); setInterval(() => { heroSlides[heroIdx].style.opacity = "0"; heroIdx = (heroIdx + 1) % heroSlides.length; heroSlides[heroIdx].style.opacity = "1" }, 5000) }
+    const stepsListEl = document.getElementById("stepsList"); if (stepsListEl) { const stepsImg = [{ title: "Cadastre na plataforma", desc: "Complete seu perfil profissional", img: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?q=80&w=1200&fit=crop" }, { title: "Busque por especialidade e região", desc: "Filtre oportunidades em tempo real", img: "3.jpg" }, { title: "Feche sua agenda", desc: "Contrato e repasse com poucos cliques", img: "https://images.unsplash.com/photo-1585421514738-01798e348b17?q=80&w=1200&fit=crop" }]; stepsListEl.innerHTML = ""; stepsImg.forEach((s, idx) => { stepsListEl.insertAdjacentHTML("beforeend", `<div class="card-tilt rounded-2xl bg-white text-gray-800 overflow-hidden ring-1 ring-black/5 transform-gpu transition-transform duration-300 will-change-transform" data-animate="fade-up"><img src="${s.img}" alt="${s.title}" class="w-full aspect-video object-cover transition-transform duration-500"><div class="p-5"><div class="flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-white text-sm font-bold">${idx + 1}</div><div class="font-semibold">${s.title}</div></div><p class="mt-3 text-gray-600 text-sm">${s.desc}</p></div></div>`) }); const cards = [...stepsListEl.querySelectorAll(".card-tilt")]; cards.forEach((el, i) => { el.style.transitionDelay = `${i * 120}ms`; const img = el.querySelector("img"); el.addEventListener("mousemove", e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; const y = (e.clientY - r.top) / r.height - 0.5; const rx = (0.5 - y) * 8; const ry = (x - 0.5) * 8; el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`; if (img) { img.style.transform = `translateY(${y * -6}px) scale(1.05)` } }); el.addEventListener("mouseleave", () => { el.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)"; if (img) { img.style.transform = "translateY(0) scale(1)" } }) }); }
+  </script>
+  <script>
+    (function () {
+      const oldBtn = document.getElementById("menuBtn");
+      const menu = document.getElementById("mobileMenu");
+      if (!oldBtn || !menu) return;
+      const btn = oldBtn.cloneNode(true);
+      oldBtn.parentNode.replaceChild(btn, oldBtn);
+      const lines = btn.querySelectorAll(".hamb-line");
+      function anim(open) {
+        if (lines.length < 3) return;
+        const [l1, l2, l3] = lines;
+        l1.classList.toggle("-translate-y-2", !open);
+        l1.classList.toggle("translate-y-0", open);
+        l1.classList.toggle("rotate-45", open);
+        l2.classList.toggle("opacity-0", open);
+        l3.classList.toggle("translate-y-2", !open);
+        l3.classList.toggle("translate-y-0", open);
+        l3.classList.toggle("-rotate-45", open);
+      }
+      function openMenu() {
+        menu.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          menu.classList.remove("max-h-0", "opacity-0");
+          menu.classList.add("max-h-96", "opacity-100");
+        });
+        anim(true);
+      }
+      function closeMenu() {
+        menu.classList.remove("max-h-96", "opacity-100");
+        menu.classList.add("max-h-0", "opacity-0");
+        setTimeout(() => menu.classList.add("hidden"), 300);
+        anim(false);
+      }
+      let open = false;
+      btn.addEventListener("click", () => {
+        open = !open;
+        open ? openMenu() : closeMenu();
+      });
+      menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { if (open) closeMenu(); }));
+      window.addEventListener("resize", () => { if (window.innerWidth >= 768 && open) { closeMenu(); } });
+    })();
+  </script>
+</body>
+
+</html>
